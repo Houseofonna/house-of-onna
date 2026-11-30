@@ -404,7 +404,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
   const BY = Object.fromEntries(EVENTS.map(e => [e.slug, e]));
   const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
-  const DEF = { estilo: "marca", forms: { fiscalidad: "https://awesome-soursop-9d3.notion.site/41e3a9f2477c816fb84cebdeffa9ee1d?pvs=105" }, textos: {}, fotos: {} };
+  const DEF = { estilo: "marca", forms: { fiscalidad: "https://awesome-soursop-9d3.notion.site/41e3a9f2477c816fb84cebdeffa9ee1d?pvs=105", "plan-2027": "https://awesome-soursop-9d3.notion.site/4283a9f2477c8184b267decc82719db8?pvs=105", "zzen-lab": "https://awesome-soursop-9d3.notion.site/4283a9f2477c81f084fdc006e5b3bd08?pvs=105", "piel-hormonas": "https://awesome-soursop-9d3.notion.site/4283a9f2477c81a4a88fdf914b6c4d2d?pvs=105" }, textos: {}, fotos: {} };
   let state = JSON.parse(JSON.stringify(DEF));
   let dirty = false, editing = false, art = null, assets = null, saving = false;
   const $ = s => document.querySelector(s);
