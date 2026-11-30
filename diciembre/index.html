@@ -61,6 +61,8 @@ a{color:inherit}
 
 .btn{display:inline-flex;align-items:center;gap:14px;font-family:var(--f-label);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding:18px 36px;border:1px solid currentColor;border-radius:var(--btn-radius);transition:background .25s,color .25s;cursor:pointer}
 .btn::after{content:"→";letter-spacing:0;font-family:var(--f-body)}
+.btn.is-off{opacity:.55;cursor:default;pointer-events:none}
+.btn.is-off::after{content:none}
 .btn-on-dark{background:var(--hero-fg);color:var(--hero-bg);border-color:var(--hero-fg)}
 .btn-on-dark:hover{background:transparent;color:var(--hero-fg)}
 :root[data-estilo="web"] .btn-on-dark{background:transparent;color:var(--hero-fg)}
@@ -344,14 +346,14 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       cierre: "Una mañana para dejar planificado el primer trimestre de 2027."
     },
     {
-      slug: "zzen-lab", day: "15", short: "Mar 15 dic · 18:00", fmt: "Online · Zoom", code: "Zzen 15D",
+      slug: "zzen-lab", day: "15", pronto: true, short: "Mar 15 dic · 18:00", fmt: "Online · Zoom", code: "Zzen 15D",
       tema: "Zzen Lab",
       fecha: "Martes 15 de diciembre de 2026", fechaCorta: "Martes 15 de diciembre", horario: "18:00",
       lugar: "Online, por Zoom",
       eyebrow: "House of Ōnna · Formación online",
-      h1: P("[Título de la sesión]"),
-      sub: P("[Subtítulo de la sesión]"),
-      resumen: P("[Resumen en una frase]"),
+      h1: "Zzen Lab · <em>próximamente</em>",
+      sub: "Estamos cerrando el contenido de la sesión. En unos días abrimos las inscripciones.",
+      resumen: "Sesión online gratuita. Publicamos el contenido y abrimos las inscripciones en unos días.",
       lead: P("[Para quién es esta sesión]"),
       after: P("[Frase de cierre de la sección]"),
       progH: "Lo que vas a <em>aprender</em>",
@@ -436,6 +438,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
   };
   const formUrl = slug => { const u = state.forms[slug] || ""; return /^https:\/\//.test(u) ? u : ""; };
   const cta = (slug, cls, label = "Reservar plaza") => {
+    if (BY[slug] && BY[slug].pronto) return '<span class="' + cls + ' is-off" aria-disabled="true">Próximamente</span>';
     const u = formUrl(slug);
     return u
       ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + label + "</a>"
@@ -488,9 +491,9 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       T(k + "eyebrow", e.eyebrow, "p", "eyebrow") + T(k + "h1", e.h1, "h1") + T(k + "sub", e.sub, "p", "sub") +
       '<ul class="facts">' + T(k + "f1", e.fechaCorta, "li") + T(k + "f2", e.horario, "li") + T(k + "f3", e.lugar, "li") + (e.plazas ? T(k + "f4", e.plazas + " plazas", "li") : "") + T(k + "f5", e.miembros ? "Gratis para miembros · " + e.precio : e.precio, "li") + "</ul>" +
       cta(e.slug, "btn btn-on-dark") + "</div></section>" +
-      '<section class="who"><div class="wrap grid">' + T(k + "whoE", "Para quién es", "p", "eyebrow") + "<div>" + T(k + "lead", e.lead, "p", "lead") + T(k + "after", e.after, "p", "after") + "</div></div></section>" +
-      '<section class="prog"><div class="wrap"><div class="sec-head">' + T(k + "progE", "El programa", "p", "eyebrow") + T(k + "progH", e.progH, "h2") + '</div><ol class="pts">' + pts + "</ol>" + take + "</div></section>" +
-      '<section class="speakers"><div class="wrap"><div class="sec-head">' + T(k + "ponE", many ? "Las ponentes" : "Ponente", "p", "eyebrow") + T(k + "ponH", e.ponH, "h2") + '</div><div class="grid3">' + sps + "</div></div></section>" +
+      (e.pronto ? "" : '<section class="who"><div class="wrap grid">' + T(k + "whoE", "Para quién es", "p", "eyebrow") + "<div>" + T(k + "lead", e.lead, "p", "lead") + T(k + "after", e.after, "p", "after") + "</div></div></section>") +
+      (e.pronto ? "" : '<section class="prog"><div class="wrap"><div class="sec-head">' + T(k + "progE", "El programa", "p", "eyebrow") + T(k + "progH", e.progH, "h2") + '</div><ol class="pts">' + pts + "</ol>" + take + "</div></section>") +
+      (e.pronto ? "" : '<section class="speakers"><div class="wrap"><div class="sec-head">' + T(k + "ponE", many ? "Las ponentes" : "Ponente", "p", "eyebrow") + T(k + "ponH", e.ponH, "h2") + '</div><div class="grid3">' + sps + "</div></div></section>") +
       '<section class="details"><div class="wrap"><div class="sec-head">' + T(k + "detE", "Detalles", "p", "eyebrow") + T(k + "detH", "Lo que necesitas <em>saber</em>", "h2") + '</div><dl class="dl">' +
       row("Fecha", "d1", e.fecha) + row("Horario", "d2", e.horario) + row(e.fmt === "Presencial" ? "Lugar" : "Formato", "d3", e.lugar) +
       (e.plazas ? row("Plazas", "d4", e.plazas) : "") + row("Inscripción", "d5", e.limite) + (e.gratis ? row("Precio", "d6", "Gratis<small>Solo tienes que inscribirte</small>") :
@@ -542,7 +545,8 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
     const f = $("footer [data-k]"); const fv = state.textos["footer.txt"]; if (typeof fv === "string" && document.activeElement !== f) f.innerHTML = clean(fv);
     $("#top-back").hidden = !ev && route !== "privacidad";
     const tc = $("#top-cta");
-    if (ev) { const u = formUrl(ev.slug); tc.textContent = "Reservar plaza"; tc.href = u || "#" + ev.slug; tc.classList.toggle("js-scroll", !u); if (u) { tc.target = "_blank"; tc.rel = "noopener"; } else tc.removeAttribute("target"); }
+    if (ev && ev.pronto) { tc.textContent = "Próximamente"; tc.href = "#" + ev.slug; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
+    else if (ev) { const u = formUrl(ev.slug); tc.textContent = "Reservar plaza"; tc.href = u || "#" + ev.slug; tc.classList.toggle("js-scroll", !u); if (u) { tc.target = "_blank"; tc.rel = "noopener"; } else tc.removeAttribute("target"); }
     else { tc.textContent = "Ver formaciones"; tc.href = route === "privacidad" ? "#" : "#agenda"; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
     if (io) io.disconnect();
     const top = $("#top"), hero = app.querySelector(".hero");
