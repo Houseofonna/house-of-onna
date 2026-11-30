@@ -310,7 +310,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       take: [],
       ponH: "Quién da la <em>formación</em>",
       sps: [{ key: "juanma", foto: "foto-juanma.jpg", role: "Fiscalidad", name: "Juanma Carbonell", bio: "Asesor fiscal en Taxmood." }],
-      plazas: P("[Nº]"), limite: P("[Hasta el …]"), precio: "15 € + IVA", total: "18,15 €", miembros: true,
+      plazas: "", limite: P("[Hasta el …]"), precio: "15 € + IVA", total: "18,15 €", miembros: true,
       incluye: "Enlace de Zoom, que te enviamos por email al confirmar la plaza",
       traer: "Ordenador o móvil con buena conexión, y libreta para tomar notas.",
       cierre: "Una sesión para llegar a enero con los impuestos ordenados."
@@ -338,7 +338,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       take: [],
       ponH: "Quién da la <em>formación</em>",
       sps: [{ key: "paola", foto: "foto-paola.jpg", role: "Planificación", name: "Paola Téllez", bio: "Psicóloga." }],
-      plazas: P("[Nº]"), limite: P("[Hasta el …]"), precio: "15 € + IVA", total: "18,15 €",
+      plazas: "", limite: P("[Hasta el …]"), precio: "15 € + IVA", total: "18,15 €",
       incluye: "Enlace de Zoom, que te enviamos por email al confirmar la plaza",
       traer: "Ordenador o móvil con buena conexión, libreta y bolígrafo.",
       cierre: "Una mañana para dejar planificado el primer trimestre de 2027."
@@ -364,7 +364,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       take: [],
       ponH: "Quién da la <em>formación</em>",
       sps: [{ key: "zzen", foto: "", role: P("[Especialidad]"), name: "Zzen Lab", bio: P("[Bio breve]") }],
-      plazas: P("[Nº]"), limite: P("[Hasta el …]"), precio: "Gratis", total: "", gratis: true,
+      plazas: "", limite: P("[Hasta el …]"), precio: "Gratis", total: "", gratis: true,
       incluye: "Enlace de Zoom, que te enviamos por email al confirmar la plaza",
       traer: "Ordenador o móvil con buena conexión.",
       cierre: P("[Frase final]")
@@ -395,7 +395,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
         { key: "susana", foto: "foto-susana.jpg", role: "Piel", name: "Susana Ramisa", bio: "Especialista de Antiagen." },
         { key: "alejandra", foto: "foto-alejandra.jpg", role: "Hormonas y longevidad", name: "Dra. Alejandra Pérez", bio: "Médico integrativo." }
       ],
-      plazas: P("[Nº]"), limite: P("[Hasta el …]"), precio: "50 € + IVA", total: "60,50 €",
+      plazas: "8", limite: P("[Hasta el …]"), precio: "50 € + IVA", total: "60,50 €",
       incluye: "Diagnóstico exprés, revisión del neceser, guía en PDF y " + P("[merienda]"),
       traer: "Tu neceser con los productos que usas a diario, para revisarlo juntas.",
       cierre: "Una tarde para entender tu piel, en buena compañía."
@@ -454,7 +454,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
         "</article>";
     }).join("");
     return '<section class="hero hub-hero"><span class="logo logo-mono mark" aria-hidden="true"></span><div class="wrap">' +
-      '<p class="aviso"><span class="dot" aria-hidden="true"></span>' + T("hub.aviso1", "Inscripciones abiertas") + '<span class="sep" aria-hidden="true"></span>' + T("hub.aviso2", "Plazas limitadas en cada formación") + "</p>" +
+      '<p class="aviso"><span class="dot" aria-hidden="true"></span>' + T("hub.aviso1", "Inscripciones abiertas") + '<span class="sep" aria-hidden="true"></span>' + T("hub.aviso2", "Plazas limitadas en el taller presencial") + "</p>" +
       T("hub.eyebrow", "House of Ōnna · Formación", "p", "eyebrow") +
       T("hub.h1", "Formaciones de <em>diciembre</em>", "h1") +
       T("hub.sub", "Cuatro encuentros para cerrar el año con criterio y empezar 2027 con ventaja.", "p", "sub") +
@@ -484,16 +484,16 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
     }).join("");
     const row = (dt, key, dd) => "<div><dt>" + dt + "</dt>" + T(k + key, dd, "dd") + "</div>";
     return '<section class="hero"><span class="logo logo-mono mark" aria-hidden="true"></span><div class="wrap">' +
-      '<p class="aviso"><span class="dot" aria-hidden="true"></span>' + T(k + "aviso1", "Plazas limitadas") + '<span class="sep" aria-hidden="true"></span>' + T(k + "aviso2", "Inscripción abierta") + "</p>" +
+      '<p class="aviso"><span class="dot" aria-hidden="true"></span>' + T(k + "aviso1", e.plazas ? "Solo " + e.plazas + " plazas" : "Online por Zoom") + '<span class="sep" aria-hidden="true"></span>' + T(k + "aviso2", "Inscripción abierta") + "</p>" +
       T(k + "eyebrow", e.eyebrow, "p", "eyebrow") + T(k + "h1", e.h1, "h1") + T(k + "sub", e.sub, "p", "sub") +
-      '<ul class="facts">' + T(k + "f1", e.fechaCorta, "li") + T(k + "f2", e.horario, "li") + T(k + "f3", e.lugar, "li") + T(k + "f4", e.plazas + " plazas", "li") + T(k + "f5", e.miembros ? "Gratis para miembros · " + e.precio : e.precio, "li") + "</ul>" +
+      '<ul class="facts">' + T(k + "f1", e.fechaCorta, "li") + T(k + "f2", e.horario, "li") + T(k + "f3", e.lugar, "li") + (e.plazas ? T(k + "f4", e.plazas + " plazas", "li") : "") + T(k + "f5", e.miembros ? "Gratis para miembros · " + e.precio : e.precio, "li") + "</ul>" +
       cta(e.slug, "btn btn-on-dark") + "</div></section>" +
       '<section class="who"><div class="wrap grid">' + T(k + "whoE", "Para quién es", "p", "eyebrow") + "<div>" + T(k + "lead", e.lead, "p", "lead") + T(k + "after", e.after, "p", "after") + "</div></div></section>" +
       '<section class="prog"><div class="wrap"><div class="sec-head">' + T(k + "progE", "El programa", "p", "eyebrow") + T(k + "progH", e.progH, "h2") + '</div><ol class="pts">' + pts + "</ol>" + take + "</div></section>" +
       '<section class="speakers"><div class="wrap"><div class="sec-head">' + T(k + "ponE", many ? "Las ponentes" : "Ponente", "p", "eyebrow") + T(k + "ponH", e.ponH, "h2") + '</div><div class="grid3">' + sps + "</div></div></section>" +
       '<section class="details"><div class="wrap"><div class="sec-head">' + T(k + "detE", "Detalles", "p", "eyebrow") + T(k + "detH", "Lo que necesitas <em>saber</em>", "h2") + '</div><dl class="dl">' +
       row("Fecha", "d1", e.fecha) + row("Horario", "d2", e.horario) + row(e.fmt === "Presencial" ? "Lugar" : "Formato", "d3", e.lugar) +
-      row("Plazas", "d4", e.plazas) + row("Inscripción", "d5", e.limite) + (e.gratis ? row("Precio", "d6", "Gratis<small>Solo tienes que inscribirte</small>") :
+      (e.plazas ? row("Plazas", "d4", e.plazas) : "") + row("Inscripción", "d5", e.limite) + (e.gratis ? row("Precio", "d6", "Gratis<small>Solo tienes que inscribirte</small>") :
       (e.miembros ? row("Precio", "d6", "Gratis para miembros de House of Ōnna<small>Si no eres miembro: " + e.precio + ", " + e.total + " en total. Factura deducible como gasto de formación</small>") :
       row("Precio", "d6", e.precio + "<small>" + e.total + " en total. Factura deducible como gasto de formación</small>")) +
       row("Pago", "d7", "Transferencia bancaria<small>IBAN: " + IBAN + "<br>Titular: HOUSE OF ONNA CIRCLE S.L.</small>")) +
@@ -512,7 +512,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
         (typeof state.textos[o.slug + ".h1"] === "string" ? clean(state.textos[o.slug + ".h1"]) : o.h1) + "</b><i>" + o.sps.map(s => s.name).join(" y ") + "</i></a></li>").join("") +
       "</ul></div></section>" +
       '<section class="close" id="reservar"><div class="wrap"><span class="logo logo-mono" role="img" aria-label="Monograma de House of Ōnna"></span>' +
-      T(k + "cierre", e.cierre, "h2") + cta(e.slug, "btn") + T(k + "note", e.plazas + " plazas · " + (e.miembros ? "Gratis para miembros · " : "") + e.precio, "p", "note") + "</div></section>";
+      T(k + "cierre", e.cierre, "h2") + cta(e.slug, "btn") + T(k + "note", (e.plazas ? e.plazas + " plazas · " : "") + (e.miembros ? "Gratis para miembros · " : "") + e.precio, "p", "note") + "</div></section>";
   }
 
   function privView() {
