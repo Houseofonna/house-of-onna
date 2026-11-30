@@ -375,7 +375,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       slug: "piel-hormonas", day: "18", short: "Vie 18 dic · 16:00", fmt: "Presencial", code: "Piel 18D",
       tema: "Piel y longevidad",
       fecha: "Viernes 18 de diciembre de 2026", fechaCorta: "Viernes 18 de diciembre", horario: "16:00 a 19:00",
-      lugar: P("[Lugar]") + ", Palma de Mallorca",
+      lugar: "Costa del Teatre, 9, Palma", mapa: "https://www.google.com/maps/place//data=!4m2!3m1!1s0x129793bba8681ecb:0xce21448b7f7f85bc",
       eyebrow: "House of Ōnna · Taller presencial",
       h1: "Piel, hormonas y <em>longevidad</em>",
       sub: "Lo que tu cuerpo te está diciendo.",
@@ -495,7 +495,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       (e.pronto ? "" : '<section class="prog"><div class="wrap"><div class="sec-head">' + T(k + "progE", "El programa", "p", "eyebrow") + T(k + "progH", e.progH, "h2") + '</div><ol class="pts">' + pts + "</ol>" + take + "</div></section>") +
       (e.pronto ? "" : '<section class="speakers"><div class="wrap"><div class="sec-head">' + T(k + "ponE", many ? "Las ponentes" : "Ponente", "p", "eyebrow") + T(k + "ponH", e.ponH, "h2") + '</div><div class="grid3">' + sps + "</div></div></section>") +
       '<section class="details"><div class="wrap"><div class="sec-head">' + T(k + "detE", "Detalles", "p", "eyebrow") + T(k + "detH", "Lo que necesitas <em>saber</em>", "h2") + '</div><dl class="dl">' +
-      row("Fecha", "d1", e.fecha) + row("Horario", "d2", e.horario) + row(e.fmt === "Presencial" ? "Lugar" : "Formato", "d3", e.lugar) +
+      row("Fecha", "d1", e.fecha) + row("Horario", "d2", e.horario) + row(e.fmt === "Presencial" ? "Lugar" : "Formato", "d3", e.mapa ? "Costa del Teatre, 9, Centre<small>07001 Palma, Illes Balears · <a href=\"" + e.mapa + "\" target=\"_blank\" rel=\"noopener\">Ver en el mapa</a></small>" : e.lugar) +
       (e.plazas ? row("Plazas", "d4", e.plazas) : "") + row("Inscripción", "d5", e.limite) + (e.gratis ? row("Precio", "d6", "Gratis<small>Solo tienes que inscribirte</small>") :
       (e.miembros ? row("Precio", "d6", "Gratis para miembros de House of Ōnna<small>Si no eres miembro: " + e.precio + ", " + e.total + " en total. Factura deducible como gasto de formación</small>") :
       row("Precio", "d6", e.precio + "<small>" + e.total + " en total. Factura deducible como gasto de formación</small>")) +
