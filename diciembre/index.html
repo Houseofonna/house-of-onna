@@ -451,10 +451,10 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       const k = e.slug + ".";
       return '<article class="ev">' +
         '<div class="when"><span class="day">' + e.day + '</span><span class="eyebrow">' + e.short + '</span><span class="eyebrow fmt">' + e.fmt + '</span><span class="eyebrow">' + (e.miembros ? "Miembros gratis · " + e.precio : e.precio) + "</span></div>" +
-        '<div><h3><a href="#' + e.slug + '">' + (typeof state.textos[k + "h1"] === "string" ? clean(state.textos[k + "h1"]) : e.h1) + "</a></h3>" +
+        '<div><h3>' + (e.agotada ? "" : '<a href="#' + e.slug + '">') + (typeof state.textos[k + "h1"] === "string" ? clean(state.textos[k + "h1"]) : e.h1) + (e.agotada ? "" : "</a>") + "</h3>" +
         T("hub." + e.slug + ".who", e.sps.map(s => s.name).join(" y "), "p", "who-line") +
         T(k + "resumen", e.resumen, "p", "txt") + "</div>" +
-        '<div class="acts">' + cta(e.slug, "btn") + '<a class="more" href="#' + e.slug + '">Ver programa</a></div>' +
+        '<div class="acts">' + cta(e.slug, "btn") + (e.agotada ? "" : '<a class="more" href="#' + e.slug + '">Ver programa</a>') + "</div>" +
         "</article>";
     }).join("");
     return '<section class="hero hub-hero"><span class="logo logo-mono mark" aria-hidden="true"></span><div class="wrap">' +
@@ -512,7 +512,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
           "<div><div class=\"n\">III</div>" + T(k + "h3x", (e.miembros ? "Te confirmamos la plaza por email y te enviamos el enlace de Zoom. Si has pagado, también la factura, deducible como gasto de formación." : "Cuando la recibamos, te confirmamos la plaza por email y te enviamos la factura, deducible como gasto de formación" + (e.fmt === "Presencial" ? "." : ", junto con el enlace de Zoom.")), "p") + "</div>") +
       "</div></div></section>" +
       '<section class="others"><div class="wrap"><div class="sec-head" style="margin-bottom:32px"><p class="eyebrow">Más en diciembre</p></div><ul>' +
-      EVENTS.filter(o => o.slug !== e.slug).map(o => '<li><a href="#' + o.slug + '"><span class="eyebrow">' + o.short + " · " + o.fmt + "</span><b>" +
+      EVENTS.filter(o => o.slug !== e.slug && !o.agotada).map(o => '<li><a href="#' + o.slug + '"><span class="eyebrow">' + o.short + " · " + o.fmt + "</span><b>" +
         (typeof state.textos[o.slug + ".h1"] === "string" ? clean(state.textos[o.slug + ".h1"]) : o.h1) + "</b><i>" + o.sps.map(s => s.name).join(" y ") + "</i></a></li>").join("") +
       "</ul></div></section>" +
       '<section class="close" id="reservar"><div class="wrap"><span class="logo logo-mono" role="img" aria-label="Monograma de House of Ōnna"></span>' +
@@ -535,7 +535,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
 
   // Vistas: #fiscalidad, #plan-2027, #zzen-lab, #piel-hormonas, #privacidad; sin hash, la portada.
   let route = "", io = null;
-  const currentRoute = () => { const h = decodeURIComponent(location.hash.slice(1)); return BY[h] || h === "privacidad" ? h : ""; };
+  const currentRoute = () => { const h = decodeURIComponent(location.hash.slice(1)); return (BY[h] && !BY[h].agotada) || h === "privacidad" ? h : ""; };
   function render(scrollTop) {
     document.documentElement.dataset.estilo = state.estilo === "web" ? "web" : "marca";
     route = currentRoute();
