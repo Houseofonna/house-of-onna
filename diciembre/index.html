@@ -290,7 +290,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
   // Las cuatro formaciones. Lo marcado entre [corchetes] falta por confirmar.
   const EVENTS = [
     {
-      slug: "fiscalidad", day: "3", short: "Jue 3 dic · 19:00", fmt: "Online · Zoom", code: "Fiscal 3D",
+      slug: "fiscalidad", agotada: true, day: "3", short: "Jue 3 dic · 19:00", fmt: "Online · Zoom", code: "Fiscal 3D",
       tema: "Fiscalidad",
       fecha: "Jueves 3 de diciembre de 2026", fechaCorta: "Jueves 3 de diciembre", horario: "19:00",
       lugar: "Online, por Zoom",
@@ -438,6 +438,7 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
   };
   const formUrl = slug => { const u = state.forms[slug] || ""; return /^https:\/\//.test(u) ? u : ""; };
   const cta = (slug, cls, label = "Reservar plaza") => {
+    if (BY[slug] && BY[slug].agotada) return '<span class="' + cls + ' is-off" aria-disabled="true">Agotada</span>';
     if (BY[slug] && BY[slug].pronto) return '<span class="' + cls + ' is-off" aria-disabled="true">Próximamente</span>';
     const u = formUrl(slug);
     return u
@@ -545,7 +546,8 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
     const f = $("footer [data-k]"); const fv = state.textos["footer.txt"]; if (typeof fv === "string" && document.activeElement !== f) f.innerHTML = clean(fv);
     $("#top-back").hidden = !ev && route !== "privacidad";
     const tc = $("#top-cta");
-    if (ev && ev.pronto) { tc.textContent = "Próximamente"; tc.href = "#" + ev.slug; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
+    if (ev && ev.agotada) { tc.textContent = "Agotada"; tc.href = "#agenda"; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
+    else if (ev && ev.pronto) { tc.textContent = "Próximamente"; tc.href = "#" + ev.slug; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
     else if (ev) { const u = formUrl(ev.slug); tc.textContent = "Reservar plaza"; tc.href = u || "#" + ev.slug; tc.classList.toggle("js-scroll", !u); if (u) { tc.target = "_blank"; tc.rel = "noopener"; } else tc.removeAttribute("target"); }
     else { tc.textContent = "Ver formaciones"; tc.href = route === "privacidad" ? "#" : "#agenda"; tc.classList.remove("js-scroll"); tc.removeAttribute("target"); }
     if (io) io.disconnect();
