@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://houseofonna.com/diciembre/">
 <meta property="og:title" content="Formaciones de diciembre · House of Ōnna">
-<meta property="og:description" content="Tres formaciones en diciembre para cerrar el año con criterio y empezar 2027 con ventaja.">
+<meta property="og:description" content="Cuatro formaciones en diciembre para cerrar el año con criterio y empezar 2027 con ventaja.">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <title>Formaciones de diciembre · House of Ōnna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Tres formaciones en diciembre para cerrar el año con criterio y empezar 2027 con ventaja. House of Ōnna, Mallorca.">
+<meta name="description" content="Cuatro formaciones en diciembre para cerrar el año con criterio y empezar 2027 con ventaja. House of Ōnna, Mallorca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600&family=Cutive+Mono&display=swap">
@@ -288,10 +288,9 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
   const P = t => '<span class="pend">' + t + '</span>';
 
   // Las cuatro formaciones. Lo marcado entre [corchetes] falta por confirmar.
-  // off: true quita la formación de la portada y su página (#slug vuelve a la portada). Para reactivarla, borra el off.
-  const ALL_EVENTS = [
+  const EVENTS = [
     {
-      slug: "fiscalidad", off: true, day: "3", short: "Jue 3 dic · 19:00", fmt: "Online · Zoom", code: "Fiscal 3D",
+      slug: "fiscalidad", day: "3", short: "Jue 3 dic · 19:00", fmt: "Online · Zoom", code: "Fiscal 3D",
       tema: "Fiscalidad",
       fecha: "Jueves 3 de diciembre de 2026", fechaCorta: "Jueves 3 de diciembre", horario: "19:00",
       lugar: "Online, por Zoom",
@@ -404,7 +403,6 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       cierre: "Una tarde para entender tu piel, en buena compañía."
     }
   ];
-  const EVENTS = ALL_EVENTS.filter(e => !e.off);
   const BY = Object.fromEntries(EVENTS.map(e => [e.slug, e]));
   const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -462,13 +460,13 @@ body.editing .sp .photo::after{content:"Cambiar foto";position:absolute;top:12px
       '<p class="aviso"><span class="dot" aria-hidden="true"></span>' + T("hub.aviso1", "Inscripciones abiertas") + '<span class="sep" aria-hidden="true"></span>' + T("hub.aviso2", "Plazas limitadas en el taller presencial") + "</p>" +
       T("hub.eyebrow", "House of Ōnna · Formación", "p", "eyebrow") +
       T("hub.h1", "Formaciones de <em>diciembre</em>", "h1") +
-      T("hub.sub", "Tres encuentros para cerrar el año con criterio y empezar 2027 con ventaja.", "p", "sub") +
-      '<ul class="facts">' + T("hub.f1", "3 formaciones", "li") + T("hub.f2", "Del 12 al 18 de diciembre", "li") + T("hub.f3", "2 online · 1 presencial", "li") + T("hub.f4", "Abiertas a miembros y no miembros", "li") + "</ul>" +
+      T("hub.sub", "Cuatro encuentros para cerrar el año con criterio y empezar 2027 con ventaja.", "p", "sub") +
+      '<ul class="facts">' + T("hub.f1", "4 formaciones", "li") + T("hub.f2", "Del 3 al 18 de diciembre", "li") + T("hub.f3", "3 online · 1 presencial", "li") + T("hub.f4", "Abiertas a miembros y no miembros", "li") + "</ul>" +
       '<a class="btn btn-on-dark" href="#agenda" style="margin-top:48px">Ver formaciones</a>' +
       "</div></section>" +
       '<section class="agenda" id="agenda"><div class="wrap"><div class="sec-head">' + T("hub.agE", "La agenda", "p", "eyebrow") + T("hub.agH", "Elige tu <em>formación</em>", "h2") + "</div>" + evs + "</div></section>" +
       '<section class="close hub-close"><div class="wrap"><span class="logo logo-mono" role="img" aria-label="Monograma de House of Ōnna"></span>' +
-      T("hub.cierre", "Tres citas para cerrar el año, en buena compañía.", "h2") + '<a class="btn" href="#agenda">Ver formaciones</a>' +
+      T("hub.cierre", "Cuatro citas para cerrar el año, en buena compañía.", "h2") + '<a class="btn" href="#agenda">Ver formaciones</a>' +
       T("hub.note", "Factura deducible como gasto de formación · Pago por transferencia", "p", "note") + '<div style="height:100px"></div></div></section>';
   }
 
